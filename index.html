@@ -3,109 +3,353 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Untuk Rasya 🏴‍☠️✨</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+    <title>Rasya just friend nawa - One Piece UI</title>
+    
+    <!-- Mengimport Font bergaya kartun/imut dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+
     <style>
+        /* --- RESET & DASAR --- */
         :root {
-            --primary-yellow: #ffe600;
-            --ocean-blue: #00b4d8;
-            --soft-pink: #ffb703;
-            --deep-red: #d90429;
-            --wood-brown: #6f4e37;
-            --card-bg: #fffbf0;
+            --primary-yellow: #ffb703;
+            --secondary-red: #d90429;
+            --text-dark: #6f4e37; /* Coklat kayu */
+            --bg-tab: #ffeecf;
+            --border-color: #a37854;
         }
 
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
         }
 
         body {
-            font-family: 'Nunito', sans-serif;
-            background: linear-gradient(180deg, #90e0ef 0%, #caf0f8 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            /* Background gradasi langit dan laut */
+            background: linear-gradient(180deg, #90e0ef 0%, #caf0f8 40%, #0077b6 40%, #0096c7 100%);
             overflow-x: hidden;
             position: relative;
+            padding: 20px 10px;
         }
 
-        /* Elements & Animation: Floating Sunny & Elements */
-        .sun-bg {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            font-size: 50px;
-            animation: spin 12s linear infinite;
-        }
-
+        /* Dekorasi Awan */
         .cloud {
             position: absolute;
             background: white;
             border-radius: 50px;
             opacity: 0.8;
-            animation: float-cloud 8s ease-in-out infinite alternate;
+            z-index: 1;
         }
+        .cloud-1 { width: 140px; height: 45px; top: 5%; left: 5%; }
+        .cloud-2 { width: 180px; height: 60px; top: 12%; right: 8%; }
 
-        .cloud-1 { width: 100px; height: 30px; top: 40px; left: 10%; }
-        .cloud-2 { width: 140px; height: 40px; top: 80px; right: 15%; animation-delay: -3s; }
-
-        /* Main Container */
-        .container {
-            background: var(--card-bg);
-            border: 5px solid var(--wood-brown);
-            border-radius: 25px;
-            box-shadow: 0 15px 0 #4a3325, 0 25px 30px rgba(0,0,0,0.2);
+        /* --- CONTAINER UTAMA (Gaya Kapal) --- */
+        .main-window {
+            background-color: #fff8eb;
             width: 100%;
-            max-width: 650px;
-            padding: 30px 20px;
+            max-width: 950px;
+            min-height: 80vh;
+            border: 6px solid var(--text-dark);
+            border-radius: 25px;
+            box-shadow: 0 12px 0 rgba(0,0,0,0.2), 0 10px 25px rgba(0,0,0,0.4);
             position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
             z-index: 10;
         }
 
-        /* Title Style */
-        .title-box {
+        /* Kepala Thousand Sunny */
+        .sunny-head {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary-yellow);
+            border-radius: 50%;
+            border: 5px solid var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+            z-index: 11;
+        }
+
+        /* --- HEADER JUDUL --- */
+        .header-banner {
+            background-color: #f1d3a1;
+            padding: 35px 15px 15px 15px;
             text-align: center;
-            margin-bottom: 25px;
+            border-bottom: 5px solid var(--text-dark);
             position: relative;
         }
 
-        .title-box h1 {
-            font-family: 'Fredoka One', cursive;
-            color: var(--deep-red);
+        .header-banner h1 {
+            font-family: 'Luckiest Guy', cursive;
+            color: var(--secondary-red);
             font-size: 2.2rem;
-            text-shadow: 3px 3px 0px var(--primary-yellow), 5px 5px 0px #000;
+            text-shadow: 3px 3px 0px var(--primary-yellow), 5px 5px 0px var(--text-dark);
             letter-spacing: 1px;
-            animation: bounce 2s ease infinite;
+            margin-bottom: 5px;
         }
 
-        .subtitle {
-            display: inline-block;
-            background: var(--primary-yellow);
-            color: #333;
-            padding: 5px 15px;
-            border-radius: 20px;
+        .header-banner p {
+            color: var(--text-dark);
             font-weight: 800;
-            font-size: 0.9rem;
-            border: 2px solid #000;
-            margin-top: 5px;
+            font-size: 1rem;
         }
 
-        /* Tab Navigation */
-        .tab-buttons {
+        /* --- SISTEM TAB (MENU) --- */
+        .tab-container {
             display: flex;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
+            background-color: #e8cca0;
+            padding: 10px;
+            gap: 8px;
+            border-bottom: 4px solid var(--text-dark);
             flex-wrap: wrap;
         }
 
-        .tab-btn {
-            background: #fff;
-            border: 3px solid #000;
+        .tab-button {
+            background-color: white;
+            border: 3px solid var(--text-dark);
+            padding: 8px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 800;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 0 var(--text-dark);
+        }
+
+        .tab-button:hover {
+            transform: translateY(-2px);
+            background-color: #fff3db;
+        }
+
+        .tab-button.active {
+            background-color: var(--primary-yellow);
+            color: white;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--text-dark);
+        }
+
+        /* --- KONTEN TAB --- */
+        .content-area {
+            flex: 1;
+            padding: 20px 10px;
+            overflow-y: auto;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 15px;
+            flex-wrap: wrap;
+            min-height: 250px;
+        }
+
+        /* --- STYLING KARAKTER (DENGAN GAMBAR ONLINE) --- */
+        .character-card {
+            text-align: center;
+            width: 120px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .character-card:hover {
+            transform: scale(1.08);
+        }
+
+        .character-image-box {
+            width: 110px;
+            height: 150px;
+            background-color: #fff;
+            border: 4px solid var(--text-dark);
+            border-radius: 18px;
+            margin: 0 auto;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center bottom;
+        }
+
+        .character-name {
+            display: inline-block;
+            margin-top: 10px;
+            background-color: var(--text-dark);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        /* --- FOOTER MARQUEE --- */
+        .footer-bar {
+            background-color: #5a3d29;
+            color: #f1d3a1;
+            padding: 8px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            border-top: 5px solid var(--text-dark);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        /* --- ANIMASI --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .header-banner h1 { font-size: 1.6rem; }
+            .character-card { width: 95px; }
+            .character-image-box { width: 90px; height: 120px; }
+            .tab-button { padding: 6px 10px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+
+    <!-- MAIN WINDOW -->
+    <div class="main-window">
+        <div class="sunny-head">🦁</div>
+
+        <!-- HEADER -->
+        <div class="header-banner">
+            <h1>Rasya just friend nawa</h1>
+            <p>⚓ nawa yang imut ⚓</p>
+        </div>
+
+        <!-- TABS MENU -->
+        <div class="tab-container">
+            <button class="tab-button active" onclick="openTab(event, 'home')">👒 Home</button>
+            <button class="tab-button" onclick="openTab(event, 'crew')">⛵ Rasya's Crew</button>
+            <button class="tab-button" onclick="openTab(event, 'adventures')">🗺️ Adventures</button>
+            <button class="tab-button" onclick="openTab(event, 'nawa')">❤️ Just Friend Nawa</button>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content-area">
+            
+            <!-- TAB: HOME (KARAKTER UTAMA) -->
+            <div id="home" class="tab-content active">
+                
+                <!-- Luffy -->
+                <div class="character-card">
+                    <div class="character-image-box" style="background-image: url('https://pngimg.com/uploads/one_piece/one_piece_PNG12.png'); background-color: #ffcccc;"></div>
+                    <span class="character-name">Luffy</span>
+                </div>
+
+                <!-- Zoro -->
+                <div class="character-card">
+                    <div class="character-image-box" style="background-image: url('https://pngimg.com/uploads/one_piece/one_piece_PNG37.png'); background-color: #ccffcc;"></div>
+                    <span class="character-name">Zoro</span>
+                </div>
+
+                <!-- Chopper -->
+                <div class="character-card">
+                    <div class="character-image-box" style="background-image: url('https://pngimg.com/uploads/one_piece/one_piece_PNG41.png'); background-color: #ffebcc;"></div>
+                    <span class="character-name">Chopper</span>
+                </div>
+
+                <!-- Nami -->
+                <div class="character-card">
+                    <div class="character-image-box" style="background-image: url('https://pngimg.com/uploads/one_piece/one_piece_PNG49.png'); background-color: #ffe0cc;"></div>
+                    <span class="character-name">Nami</span>
+                </div>
+
+                <!-- Sanji -->
+                <div class="character-card">
+                    <div class="character-image-box" style="background-image: url('https://pngimg.com/uploads/one_piece/one_piece_PNG27.png'); background-color: #ffffcc;"></div>
+                    <span class="character-name">Sanji</span>
+                </div>
+
+            </div>
+
+            <!-- TAB: CREW -->
+            <div id="crew" class="tab-content">
+                <div style="text-align: center; width: 100%; color: var(--text-dark); padding: 20px;">
+                    <h2>Kru Bajak Laut Rasya</h2>
+                    <p style="margin-top: 10px;">Semua anggota siap berlayar bersama Nawa!</p>
+                    <span style="font-size: 4rem;">🏴‍☠️</span>
+                </div>
+            </div>
+
+            <!-- TAB: ADVENTURES -->
+            <div id="adventures" class="tab-content">
+                <div style="text-align: center; width: 100%; color: var(--text-dark); padding: 20px;">
+                    <h2>Petualangan Menuju Grand Line</h2>
+                    <p style="margin-top: 10px;">Menjelajahi lautan indah setiap hari.</p>
+                    <span style="font-size: 4rem;">🏝️</span>
+                </div>
+            </div>
+
+            <!-- TAB: NAWA -->
+            <div id="nawa" class="tab-content">
+                <div style="text-align: center; width: 100%; color: var(--secondary-red); padding: 20px;">
+                    <h2>Catatan Khusus Nawa</h2>
+                    <p style="margin-top: 10px; color: var(--text-dark);">Bagian imut khusus untuk Nawa yang paling manis! 🌸</p>
+                    <span style="font-size: 4rem;">✨</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER MARQUEE -->
+        <div class="footer-bar">
+            <marquee scrollamount="4">
+                ✦ LATEST ADVENTURES: Menjelajahi Pulau Langit bersama Nawa! ✦ Rasya just friend nawa yang imut ✦ Set Sail! ✦
+            </marquee>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT TAB SWITCHING -->
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>            border: 3px solid #000;
             padding: 10px 18px;
             border-radius: 15px;
             font-family: 'Fredoka One', cursive;
@@ -281,4 +525,4 @@
         }
     </script>
 </body>
-  </html>
+</html>
